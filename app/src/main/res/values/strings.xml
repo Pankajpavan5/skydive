@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Freefall</string>
+    <string name="accessibility_label">Freefall</string>
+    <string name="accessibility_description">Lets Freefall read the screen and act in your apps. Used only while a task runs. You can turn it off at any time.</string>
+</resources>
