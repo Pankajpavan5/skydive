@@ -152,11 +152,10 @@ class WebSocket private constructor(private val socket: Socket) {
     fun close(reason: String = "closed") {
         val wasOpen = isOpen
         isOpen = false
-        if (wasOpen) {
-            try {
-                sendFrame(0x8, reason.toByteArray(), evenWhenClosed = true)
-            } catch (_: Exception) {
-            }
+        if (!wasOpen) return // already reported by whoever closed it first
+        try {
+            sendFrame(0x8, reason.toByteArray(), evenWhenClosed = true)
+        } catch (_: Exception) {
         }
         try {
             socket.close()

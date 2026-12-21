@@ -68,6 +68,20 @@ If the brain runs on a computer instead, forward the port:
 adb reverse tcp:8765 tcp:8765   # then the default ws://127.0.0.1:8765 works
 ```
 
+## Run the WebSocket client without a phone
+
+The same `net/WebSocket.kt` the app uses is plain JVM Kotlin, so it also runs
+inside OpenCode (or any terminal with a JDK and `kotlinc`):
+
+```sh
+python3 tools/ws-echo-server.py 8790 &      # stdlib-only RFC 6455 echo server
+./tools/run-ws-cli.sh ws://127.0.0.1:8790   # first run compiles, then caches the jar
+# at the prompt:  text hello | bin 00ff10 | close   (bin takes hex)
+```
+
+`tools/run-ws-cli.sh` compiles `app/src/main/java/ai/freefall/android/net/WebSocket.kt`
+together with `tools/WsCli.kt`, so the CLI exercises exactly the client the APK ships.
+
 ## Privacy
 
 - No telemetry, no analytics, no crash reporting.
